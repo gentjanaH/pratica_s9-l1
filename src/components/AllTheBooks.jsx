@@ -12,6 +12,7 @@ class AllTheBooks extends Component {
         genre: "all"
     }
     render() {
+        const libriFiltrati = AllBooks.filter((b) => this.state.genre === "all" || b.category.toLowerCase() === this.state.genre)
         return (
 
             <Container fluid className="bg-dark text-white px-5 ">
@@ -23,27 +24,26 @@ class AllTheBooks extends Component {
                 <Row xs={1} md={3} lg={5} className="bg-dark text-white flex-wrap g-2">
 
                     {
-                        AllBooks.filter((b) => this.state.genre === "all" || b.category.toLowerCase() === this.state.genre)
-                            .map((b) => {
-                                return (
-                                    <Col key={b.asin} >
-                                        <Card className="h-100 border-info bg-dark text-light ">
-                                            <Card.Img variant="top" className="img-fluid w-100" src={b.img} />
-                                            <Card.Body className="d-flex flex-column justify-content-around ">
-                                                <Card.Title>{b.title}</Card.Title>
-                                                <Card.Text>
-                                                    {b.category}
+                        libriFiltrati.map((b) => {
+                            return (
+                                <Col key={b.asin} >
+                                    <Card className="h-100 border-info bg-dark text-light ">
+                                        <Card.Img variant="top" className="img-fluid w-100" src={b.img} />
+                                        <Card.Body className="d-flex flex-column justify-content-around ">
+                                            <Card.Title>{b.title}</Card.Title>
+                                            <Card.Text>
+                                                {b.category}
 
-                                                </Card.Text>
-                                                <div className="d-flex justify-content-between flex-wrap align-baseline">
-                                                    <strong className="text-success">€ {b.price}</strong>
-                                                    <Button variant="info" className="rounded-pill">Buy</Button>
-                                                </div>
-                                            </Card.Body>
-                                        </Card>
-                                    </Col>
-                                )
-                            })
+                                            </Card.Text>
+                                            <div className="d-flex justify-content-between flex-wrap align-baseline">
+                                                <strong className="text-success">€ {b.price}</strong>
+                                                <Button variant="info" className="rounded-pill">Buy</Button>
+                                            </div>
+                                        </Card.Body>
+                                    </Card>
+                                </Col>
+                            )
+                        })
                     }
 
                 </Row>
