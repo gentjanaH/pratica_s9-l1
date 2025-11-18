@@ -5,9 +5,15 @@ const MyFooter = function () {
         <Container fluid id="footer">
             <Row className="bg-dark text-white text-center py-3">
                 <Col>
-                    <a href="#start" className="text-decoration-none text-light ">
-                        <span >EpiBooks 2025</span>
-                    </a>
+                    <ul className="list-unstyled">
+                        <li><a href="#" className="text-decoration-none text-light ">epi@books.com</a></li>
+                        <li><a href="#" className="text-decoration-none text-light ">007564637</a></li>
+                        <li><a href="#start" className="text-decoration-none text-light ">
+                            <span >&copy; - EpiBooks - 2025</span>
+                        </a></li>
+
+
+                    </ul>
                 </Col>
             </Row>
         </Container>

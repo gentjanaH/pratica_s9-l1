@@ -1,17 +1,20 @@
 import { Container, Row, Col } from 'react-bootstrap';
-import books from "../data/fantasy.json"
+import fantasy from "../data/fantasy.json"
+import horror from "../data/horror.json"
 import { Component } from "react";
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 
-
+const AllBooks = [...fantasy, ...horror]
 class AllTheBooks extends Component {
 
-
+    state = {
+        genre: "all"
+    }
     render() {
         return (
 
-            <Container fluid className="bg-dark text-white ">
+            <Container fluid className="bg-dark text-white px-5 ">
                 <Row className=" text-center">
                     <Col >
                         <h1 id="start" className="my-3 text-info custom-font">I tuoi libri a portata di click!</h1></Col>
@@ -20,26 +23,27 @@ class AllTheBooks extends Component {
                 <Row xs={1} md={3} lg={5} className="bg-dark text-white flex-wrap g-2">
 
                     {
-                        books.map((b) => {
-                            return (
-                                <Col key={b.asin} >
-                                    <Card className="h-100 border-info bg-dark text-light ">
-                                        <Card.Img variant="top" className="img-fluid w-100" src={b.img} />
-                                        <Card.Body className="d-flex flex-column justify-content-around ">
-                                            <Card.Title>{b.title}</Card.Title>
-                                            <Card.Text>
-                                                {b.category}
+                        AllBooks.filter((b) => this.state.genre === "all" || b.category.toLowerCase() === this.state.genre)
+                            .map((b) => {
+                                return (
+                                    <Col key={b.asin} >
+                                        <Card className="h-100 border-info bg-dark text-light ">
+                                            <Card.Img variant="top" className="img-fluid w-100" src={b.img} />
+                                            <Card.Body className="d-flex flex-column justify-content-around ">
+                                                <Card.Title>{b.title}</Card.Title>
+                                                <Card.Text>
+                                                    {b.category}
 
-                                            </Card.Text>
-                                            <div className="d-flex justify-content-between flex-wrap align-baseline">
-                                                <strong className="text-success">€ {b.price}</strong>
-                                                <Button variant="info" className="rounded-pill">Buy</Button>
-                                            </div>
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                            )
-                        })
+                                                </Card.Text>
+                                                <div className="d-flex justify-content-between flex-wrap align-baseline">
+                                                    <strong className="text-success">€ {b.price}</strong>
+                                                    <Button variant="info" className="rounded-pill">Buy</Button>
+                                                </div>
+                                            </Card.Body>
+                                        </Card>
+                                    </Col>
+                                )
+                            })
                     }
 
                 </Row>
