@@ -14,7 +14,7 @@ class AllTheBooks extends Component {
             <Container fluid className="bg-dark text-white ">
                 <Row className=" text-center">
                     <Col >
-                        <h1 className="my-3 text-info">I tuoi libri a portata di click!</h1></Col>
+                        <h1 id="start" className="my-3 text-info custom-font">I tuoi libri a portata di click!</h1></Col>
                 </Row>
 
                 <Row xs={1} md={3} lg={5} className="bg-dark text-white flex-wrap g-2">
